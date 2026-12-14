@@ -37,6 +37,10 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/).
 
 ### Security
 
+- Refresh the verified AMD64 and ARM64 runtime RPM locks for glibc,
+  glibc-common, and glibc-minimal-langpack from 2.34-290.el9_9 to
+  2.34-290.el9_9.2, addressing CVE-2026-136270.
+
 - Refresh all 32 locked runtime RPMs per architecture through the normal UBI
   resolver, updating 10 packages on each architecture to current published
   versions, including glibc, coreutils, and redhat-release.
