@@ -37,19 +37,19 @@
         "url": "https://cdn-ubi.redhat.com/content/public/ubi/dist/ubi9/9/x86_64/baseos/os/Packages/f/findutils-4.8.0-7.el9.x86_64.rpm"
       },
       {
-        "nevra": "glibc-0:2.34-290.el9_9.x86_64",
-        "sha256": "aa79968c8d11567b416254a7db2fc2de5543b39f78819f57ec26797e01563c13",
-        "url": "https://cdn-ubi.redhat.com/content/public/ubi/dist/ubi9/9/x86_64/baseos/os/Packages/g/glibc-2.34-290.el9_9.x86_64.rpm"
+        "nevra": "glibc-0:2.34-290.el9_9.2.x86_64",
+        "sha256": "ec14a172d9d50cb84956a4771b97693a6533d4ba5121287a8384fc121dd15b7e",
+        "url": "https://cdn-ubi.redhat.com/content/public/ubi/dist/ubi9/9/x86_64/baseos/os/Packages/g/glibc-2.34-290.el9_9.2.x86_64.rpm"
       },
       {
-        "nevra": "glibc-common-0:2.34-290.el9_9.x86_64",
-        "sha256": "f88e4c6206222234f8a5cabacfefad2aa9b939bc1a1b60e6839a44c9303f8ca9",
-        "url": "https://cdn-ubi.redhat.com/content/public/ubi/dist/ubi9/9/x86_64/baseos/os/Packages/g/glibc-common-2.34-290.el9_9.x86_64.rpm"
+        "nevra": "glibc-common-0:2.34-290.el9_9.2.x86_64",
+        "sha256": "98e2a11467d4e461f70813b501d6a302cd75a8393f7e74c05b31fd6d760fdc54",
+        "url": "https://cdn-ubi.redhat.com/content/public/ubi/dist/ubi9/9/x86_64/baseos/os/Packages/g/glibc-common-2.34-290.el9_9.2.x86_64.rpm"
       },
       {
-        "nevra": "glibc-minimal-langpack-0:2.34-290.el9_9.x86_64",
-        "sha256": "04d7a703dbc771cb5831c2ec26752703fa4c8e554d591fce0b5d1486548f5a4d",
-        "url": "https://cdn-ubi.redhat.com/content/public/ubi/dist/ubi9/9/x86_64/baseos/os/Packages/g/glibc-minimal-langpack-2.34-290.el9_9.x86_64.rpm"
+        "nevra": "glibc-minimal-langpack-0:2.34-290.el9_9.2.x86_64",
+        "sha256": "d326da350a3b63f2061ce9a1fc1c00b12842f1d0cc23f989ba08ae51772450dd",
+        "url": "https://cdn-ubi.redhat.com/content/public/ubi/dist/ubi9/9/x86_64/baseos/os/Packages/g/glibc-minimal-langpack-2.34-290.el9_9.2.x86_64.rpm"
       },
       {
         "nevra": "grep-0:3.6-5.el9.x86_64",
@@ -199,19 +199,19 @@
         "url": "https://cdn-ubi.redhat.com/content/public/ubi/dist/ubi9/9/aarch64/baseos/os/Packages/f/findutils-4.8.0-7.el9.aarch64.rpm"
       },
       {
-        "nevra": "glibc-0:2.34-290.el9_9.aarch64",
-        "sha256": "4f0c28fec15116b51cc2d5302dfac4baf044e650761de71756d21372db1074a4",
-        "url": "https://cdn-ubi.redhat.com/content/public/ubi/dist/ubi9/9/aarch64/baseos/os/Packages/g/glibc-2.34-290.el9_9.aarch64.rpm"
+        "nevra": "glibc-0:2.34-290.el9_9.2.aarch64",
+        "sha256": "405f69a242ac4e9c6c4fa9e4b20247262c7743da46034e9563ad1838d9021dc7",
+        "url": "https://cdn-ubi.redhat.com/content/public/ubi/dist/ubi9/9/aarch64/baseos/os/Packages/g/glibc-2.34-290.el9_9.2.aarch64.rpm"
       },
       {
-        "nevra": "glibc-common-0:2.34-290.el9_9.aarch64",
-        "sha256": "b54737ad2b1acfb03c196f8095b620590cdc955694606bdabe3b3c1dbf2462d5",
-        "url": "https://cdn-ubi.redhat.com/content/public/ubi/dist/ubi9/9/aarch64/baseos/os/Packages/g/glibc-common-2.34-290.el9_9.aarch64.rpm"
+        "nevra": "glibc-common-0:2.34-290.el9_9.2.aarch64",
+        "sha256": "87f7e8500b51823fcadab80d8d5dd4e85f2a9feb146e610e3d9f3cdfcc2df8a7",
+        "url": "https://cdn-ubi.redhat.com/content/public/ubi/dist/ubi9/9/aarch64/baseos/os/Packages/g/glibc-common-2.34-290.el9_9.2.aarch64.rpm"
       },
       {
-        "nevra": "glibc-minimal-langpack-0:2.34-290.el9_9.aarch64",
-        "sha256": "a243c78096637de87c0fd69ac5f86a748b5cd0f111be16abb71e960b53c19fbd",
-        "url": "https://cdn-ubi.redhat.com/content/public/ubi/dist/ubi9/9/aarch64/baseos/os/Packages/g/glibc-minimal-langpack-2.34-290.el9_9.aarch64.rpm"
+        "nevra": "glibc-minimal-langpack-0:2.34-290.el9_9.2.aarch64",
+        "sha256": "aefc5356f338811a3aca7138d505982361de9fd607eeab8db9664376fd31cc7a",
+        "url": "https://cdn-ubi.redhat.com/content/public/ubi/dist/ubi9/9/aarch64/baseos/os/Packages/g/glibc-minimal-langpack-2.34-290.el9_9.2.aarch64.rpm"
       },
       {
         "nevra": "grep-0:3.6-5.el9.aarch64",
