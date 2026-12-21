@@ -32,7 +32,7 @@ repos:
       - id: shellcheck
 
   - repo: https://github.com/shenxianpeng/hadolint-pre-commit
-    rev: 6b998985ab8b766ed8104e4fcfeb0a4765f4c364 # v2.15.1.2
+    rev: 665d69b7a96194d11a35b868fb4ff4a5864e9983 # v2.16.1.0
     hooks:
       - id: hadolint
         files: (^|/)(Containerfile|Dockerfile[^/]*)$
