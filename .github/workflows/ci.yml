@@ -105,6 +105,12 @@ jobs:
           EXPECTED_MACHINE: ${{ matrix.machine }}
         run: test "$(uname -m)" = "${EXPECTED_MACHINE}"
 
+      - name: Propose verified ClickHouse archive lock metadata
+        run: >-
+          python3 scripts/propose-archive-lock.py
+          --architecture "${{ matrix.architecture }}"
+          --output "evidence/archive-lock-${{ matrix.architecture }}.json"
+
       - name: Scan build configuration
         uses: aquasecurity/trivy-action@ed142fd0673e97e23eac54620cfb913e5ce36c25 # v0.36.0
         with:

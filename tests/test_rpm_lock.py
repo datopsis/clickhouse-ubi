@@ -12,6 +12,7 @@ from unittest.mock import patch
 ROOT = Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(ROOT / "scripts/lib"))
 import rpm_lock
+import artifact_download
 
 SPEC = importlib.util.spec_from_file_location("install_rpm_lock", ROOT / "scripts/install-rpm-lock.py")
 INSTALLER = importlib.util.module_from_spec(SPEC)
@@ -132,7 +133,7 @@ class DownloadRetryTests(unittest.TestCase):
         outcomes = iter(responses)
         with tempfile.TemporaryDirectory() as directory, \
                 patch.object(INSTALLER.subprocess, "run", side_effect=network) as run, \
-                patch.object(INSTALLER.time, "sleep") as sleep, \
+                patch.object(artifact_download.time, "sleep") as sleep, \
                 patch("subprocess.check_output", return_value=entry["nevra"]) as rpm:
             if error:
                 with self.assertRaises(error):
@@ -167,7 +168,7 @@ class DownloadRetryTests(unittest.TestCase):
                 self.exercise([failure] * 3, error=subprocess.CalledProcessError)
 
     def test_connection_errors_and_timeouts_retry(self):
-        for code in INSTALLER.TRANSIENT_CURL_ERRORS:
+        for code in artifact_download.TRANSIENT_CURL_ERRORS:
             with self.subTest(code=code):
                 self.exercise([(code, 0), (0, 200)])
 

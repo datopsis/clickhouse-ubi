@@ -16,7 +16,7 @@ ARG UBI_MICRO_IMAGE
 COPY --from=microbase /var/lib/rpm/ /tmp/micro-rpm-db/
 COPY artifacts/rpm-lock.json /tmp/rpm-lock.json
 COPY scripts/install-rpm-lock.py /tmp/rpm-tools/install-rpm-lock.py
-COPY scripts/lib/rpm_lock.py /tmp/rpm-tools/lib/rpm_lock.py
+COPY scripts/lib/rpm_lock.py scripts/lib/artifact_download.py /tmp/rpm-tools/lib/
 
 WORKDIR /tmp/clickhouse
 
