@@ -12,6 +12,7 @@ ROOT = Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(ROOT / "scripts/lib"))
 import archive_lock
 import artifact_download
+from rpm_lock import read, render
 
 
 def script(name):
@@ -114,6 +115,13 @@ class ArchiveDownloadTests(unittest.TestCase):
                 FETCH.fetch(fixture_lock(), arch, VERSION, "stable", Path(directory))
                 self.assertEqual([c.args[1]["url"] for c in download.call_args_list],
                                  [entry(p, arch)["url"] for p in archive_lock.PACKAGES])
+
+    def test_committed_lock_matches_build_and_is_canonical(self):
+        path = ROOT / "artifacts/clickhouse-lock.json"
+        lock = read(path)
+        version, channel = archive_lock.build_settings(ROOT)
+        archive_lock.validate(lock, version, channel)
+        self.assertEqual(path.read_text(), render(lock))
 
     def test_invalid_lock_or_build_settings_fail_before_network(self):
         mutations = [lambda lock: lock.update(version="26.8.2.8"),

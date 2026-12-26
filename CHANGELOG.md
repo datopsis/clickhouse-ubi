@@ -63,10 +63,12 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/).
 
 ### Changed
 
-- Limit locked RPM downloads to three attempts with exponential backoff for
-  connection failures, timeouts, HTTP 429 and 5xx only. Check response size and
-  pinned SHA-256 on each completed attempt; integrity failures stop immediately.
-  Cover retries and fail-closed behavior with mocked-network unit tests.
+- Limit RPM and ClickHouse archive downloads to three attempts with exponential
+  backoff for connection failures, timeouts, HTTP 429 and 5xx only. Verify size
+  and pinned SHA-256 on each completed attempt; integrity failures stop immediately.
+  Lock archive SHA-256, size and upstream-cross-checked SHA-512 for both architectures
+  without changing versions or URLs, preserving the SHA-512 check. Cover retry and
+  fail-closed behavior with mocked-network unit tests.
 
 - Regenerate hash-pinned CI tool requirements with compatible dependency updates,
   including the missing transitive packaging dependency, while retaining filelock 3.x.
