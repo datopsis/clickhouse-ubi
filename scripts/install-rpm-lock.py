@@ -2,13 +2,53 @@
 """Download verified locked RPMs, then install with every repository disabled."""
 
 import argparse
+import re
 import subprocess
 import sys
 import tempfile
+import time
 from pathlib import Path
 
 sys.path.insert(0, str(Path(__file__).resolve().parent / "lib"))
 from rpm_lock import ARCHITECTURES, identity, read, require, validate, verify_rpm  # noqa: E402
+
+
+# curl exit codes for DNS/connection failures, interrupted transfers and timeouts.
+TRANSIENT_CURL_ERRORS = {5, 6, 7, 18, 28, 52, 55, 56}
+
+
+def download_rpm(path, entry):
+    """Retry transport failures only; reject unverified completed responses."""
+    with tempfile.TemporaryDirectory(prefix="rpm-headers-") as directory:
+        headers = Path(directory) / "headers"
+        for attempt in range(3):
+            path.unlink(missing_ok=True)
+            headers.unlink(missing_ok=True)
+            result = subprocess.run([
+                "curl", "--fail", "--location", "--proto", "=https", "--proto-redir", "=https",
+                "--tlsv1.2", "--connect-timeout", "30", "--max-time", "300",
+                "--dump-header", str(headers), "--write-out", "%{http_code}",
+                "--output", str(path), entry["url"],
+            ], capture_output=True, text=True)
+            status = int(result.stdout.strip() or "0")
+            if result.returncode == 0:
+                # Use the final response after redirects/proxy negotiation. Missing
+                # length fails closed: the lock has no independent size field.
+                response = re.split(r"(?m)^HTTP/[^ ]+ ", headers.read_text())[-1]
+                lengths = re.findall(r"(?im)^content-length: *([0-9]+) *$", response)
+                require(len(lengths) == 1 and path.stat().st_size == int(lengths[0]),
+                        f"size mismatch or missing Content-Length: {entry['nevra']}")
+                verify_rpm(path, entry)
+                return
+            error = subprocess.CalledProcessError(
+                result.returncode, result.args, output=result.stdout, stderr=result.stderr)
+            retry = (not (400 <= status <= 499 and status != 429)
+                     and (result.returncode in TRANSIENT_CURL_ERRORS
+                          or (result.returncode == 22 and (status == 429 or 500 <= status <= 599))))
+            path.unlink(missing_ok=True)
+            if not retry or attempt == 2:
+                raise error
+            time.sleep(2 ** attempt)
 
 
 def install(lock, architecture, root):
@@ -18,12 +58,7 @@ def install(lock, architecture, root):
         paths = []
         for entry in entries:
             path = Path(directory) / identity(entry)[2]
-            subprocess.run([
-                "curl", "--fail", "--location", "--proto", "=https", "--proto-redir", "=https",
-                "--tlsv1.2", "--retry", "5", "--retry-delay", "2", "--retry-all-errors",
-                "--output", str(path), entry["url"],
-            ], check=True)
-            verify_rpm(path, entry)
+            download_rpm(path, entry)
             paths.append(str(path))
         # Import only the keys shipped by the digest-pinned UBI builder.
         root.mkdir(parents=True, exist_ok=True)
