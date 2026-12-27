@@ -15,13 +15,14 @@ ARG UBI_MICRO_IMAGE
 
 COPY --from=microbase /var/lib/rpm/ /tmp/micro-rpm-db/
 COPY artifacts/rpm-lock.json /tmp/rpm-lock.json
-COPY scripts/install-rpm-lock.py /tmp/rpm-tools/install-rpm-lock.py
-COPY scripts/lib/rpm_lock.py /tmp/rpm-tools/lib/rpm_lock.py
+COPY artifacts/clickhouse-lock.json /tmp/clickhouse-lock.json
+COPY scripts/install-rpm-lock.py scripts/download-clickhouse.py /tmp/rpm-tools/
+COPY scripts/lib/rpm_lock.py scripts/lib/artifact_download.py scripts/lib/archive_lock.py /tmp/rpm-tools/lib/
 
 WORKDIR /tmp/clickhouse
 
 # Build a small runtime overlay for UBI Micro and verify every ClickHouse archive
-# against the SHA-512 file published beside it by ClickHouse. The TGZs preserve
+# against locked sizes, SHA-256 and upstream-cross-checked SHA-512. The TGZs preserve
 # release-archive UID/GID 1000; installed programs are normalized to root while
 # only explicitly writable runtime paths are assigned to 101:0.
 # hadolint ignore=DL3041
@@ -40,18 +41,12 @@ RUN microdnf install -y dnf gzip tar \
          --builder-image "${UBI_MINIMAL_IMAGE}" --runtime-image "${UBI_MICRO_IMAGE}" \
     && dnf clean all \
     && microdnf clean all \
+    && python3 /tmp/rpm-tools/download-clickhouse.py \
+         --lock /tmp/clickhouse-lock.json --architecture "${arch}" \
+         --version "${CLICKHOUSE_VERSION}" --channel "${CLICKHOUSE_CHANNEL}" \
     && for package in clickhouse-common-static clickhouse-server clickhouse-client; do \
          archive="${package}-${CLICKHOUSE_VERSION}-${arch}.tgz"; \
-         curl --fail --location --proto '=https' --tlsv1.2 \
-           --retry 5 --retry-delay 2 --retry-all-errors \
-           --output "${archive}" \
-           "https://packages.clickhouse.com/tgz/${CLICKHOUSE_CHANNEL}/${archive}"; \
-         curl --fail --location --proto '=https' --tlsv1.2 \
-           --retry 5 --retry-delay 2 --retry-all-errors \
-           --output "${archive}.sha512" \
-           "https://packages.clickhouse.com/tgz/${CLICKHOUSE_CHANNEL}/${archive}.sha512"; \
-         sha512sum --check "${archive}.sha512"; \
-         tar --extract --gzip --file "${archive}" --strip-components=1 --directory /runtime; \
+         tar --extract --gzip --file "${archive}" --strip-components=1 --directory /runtime || exit 1; \
        done \
     && rm -rf /runtime/install /runtime/var/cache/dnf /runtime/var/log/* \
     && chown -R 0:0 /runtime/usr \

@@ -8,7 +8,12 @@ import tempfile
 from pathlib import Path
 
 sys.path.insert(0, str(Path(__file__).resolve().parent / "lib"))
+from artifact_download import download  # noqa: E402
 from rpm_lock import ARCHITECTURES, identity, read, require, validate, verify_rpm  # noqa: E402
+
+
+def download_rpm(path, entry):
+    download(path, entry["url"], lambda artifact: verify_rpm(artifact, entry))
 
 
 def install(lock, architecture, root):
@@ -18,12 +23,7 @@ def install(lock, architecture, root):
         paths = []
         for entry in entries:
             path = Path(directory) / identity(entry)[2]
-            subprocess.run([
-                "curl", "--fail", "--location", "--proto", "=https", "--proto-redir", "=https",
-                "--tlsv1.2", "--retry", "5", "--retry-delay", "2", "--retry-all-errors",
-                "--output", str(path), entry["url"],
-            ], check=True)
-            verify_rpm(path, entry)
+            download_rpm(path, entry)
             paths.append(str(path))
         # Import only the keys shipped by the digest-pinned UBI builder.
         root.mkdir(parents=True, exist_ok=True)

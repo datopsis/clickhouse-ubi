@@ -1,0 +1,53 @@
+{
+  "architectures": {
+    "amd64": [
+      {
+        "package": "clickhouse-common-static",
+        "sha256": "9f9c7916277972b00775cd92e42438816d426da34546c3cc5621a3f8d22dc2d9",
+        "sha512": "3f0d06f897dda0ffdff8e84dc6b1494611ef9b0b590422fbcf9900a4bac9d16fc0a621327965f8c1edbc8f1d20a8d7d333c88eff999f65cdec4229b91ccb1719",
+        "size": 235561119,
+        "url": "https://packages.clickhouse.com/tgz/stable/clickhouse-common-static-26.8.2.7-amd64.tgz"
+      },
+      {
+        "package": "clickhouse-server",
+        "sha256": "3fb8d617a086a259ac9e609f05b0998e460f24203209d73c7d57391244f002e3",
+        "sha512": "b5b7b2fcabf0887c0a641ee834216f7f18b74eb431a024908124768b8e596dd0a29c34d2167f9ffbb8abcc2564d13a4a3c89a604e330e9095ed81565956b685b",
+        "size": 331780,
+        "url": "https://packages.clickhouse.com/tgz/stable/clickhouse-server-26.8.2.7-amd64.tgz"
+      },
+      {
+        "package": "clickhouse-client",
+        "sha256": "e5059f02e4f9be27751b5fd5ae84b6e15ff64e3e502258ac162f0ba2232b4104",
+        "sha512": "a20a3c96a087c8a9e6b483be5b309bf1af572de28de0691a7eeeeefb1b5e64c5ecea06427c23770afcecc13c265fdbf83d475594af7d67baf4b1ef842d9eea35",
+        "size": 302402,
+        "url": "https://packages.clickhouse.com/tgz/stable/clickhouse-client-26.8.2.7-amd64.tgz"
+      }
+    ],
+    "arm64": [
+      {
+        "package": "clickhouse-common-static",
+        "sha256": "be0f6d910f34d9d256b5e9aa4c651dbd7199a104e8939d6aba5bdd560f6e695d",
+        "sha512": "534ecb05cb60ba0e03e5047903321d06829d539f97455cd918c4cc3ae99d4ed4de807390fb54c09df70de9ad2abeafc09eb1736458c7a52171aecbea0d856b6a",
+        "size": 217135220,
+        "url": "https://packages.clickhouse.com/tgz/stable/clickhouse-common-static-26.8.2.7-arm64.tgz"
+      },
+      {
+        "package": "clickhouse-server",
+        "sha256": "f34f30bd9b6e7de68062c7f7dfdccdfc30c8ab2b66ce5871e61a4599ca43b8ef",
+        "sha512": "ecfe4a596ebfb92fb5c80f702d0eb3fc9491797e6d99e54b35ef1b5ba59b8c40165fb9df8c6a472585245d48bd4d91688509f6b993e0ba57e26c173d61182ba3",
+        "size": 331777,
+        "url": "https://packages.clickhouse.com/tgz/stable/clickhouse-server-26.8.2.7-arm64.tgz"
+      },
+      {
+        "package": "clickhouse-client",
+        "sha256": "68312776a4c73d31dc823f9f1651ca61f115edbab6850edc61f9ffd66768201f",
+        "sha512": "90471a6b2c2a22f8b23a786ce95d4b5084a5f23aa6c674f9f3e3dfd19fefff7e06a6533b1dab88b230cbd687a21b614fcd191410e2b8740d45ef5472b45e6121",
+        "size": 302404,
+        "url": "https://packages.clickhouse.com/tgz/stable/clickhouse-client-26.8.2.7-arm64.tgz"
+      }
+    ]
+  },
+  "channel": "stable",
+  "schema_version": 1,
+  "version": "26.8.2.7"
+}
